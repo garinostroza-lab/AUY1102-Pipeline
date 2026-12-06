@@ -6,8 +6,19 @@ const app = express();
 
 app.use(bodyParser.urlencoded({ extended: true }));
 
+const mapaHtml: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
+
+const escaparHtml = (texto: unknown): string =>
+  String(texto ?? '').replace(/[&<>"']/g, (c) => mapaHtml[c] ?? c);
+
 app.post('/', (req, res) => {
-  const input = req.body.username;
+  const input = escaparHtml(req.body.username ?? '');
   const template = `
 doctype
 html
