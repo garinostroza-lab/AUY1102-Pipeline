@@ -10,7 +10,7 @@ export abstract class StringValueObject {
   }
 
   isEmpty(): boolean {
-    return !this.value;
+    return !this.value.trim();
   }
 
   differentTo(anotherValue: string): boolean {
